@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Освітня Система | Головна Панель</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>🎓 Ed-CRM</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Профіль Викладача</a></li>
+                <li><a href="#">Сповіщення</a></li>
+                <li><a href="#">Вихід</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside>
+            <h2>Навігація</h2>
+            <ul>
+                <li><a href="#">🏠 Головна Панель</a></li>
+                <li><a href="#">👥 Студенти</a></li>
+                <li><a href="#">📚 Курси та Матеріали</a></li>
+                <li><a href="#">📈 Оцінки та Успішність</a></li>
+                <li><a href="#">🗓️ Розклад</a></li>
+                <li><a href="#">✉️ Повідомлення</a></li>
+            </ul>
+        </aside>
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2025 Освітня Система. LMS Панель.
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+            {% extends "base.html" %}
+            {% block content %}
+            <h2>🏠 Головний Огляд Системи</h2>
+            <p>Швидкий доступ до ключових освітніх показників та завдань.</p>
+
+            <div class="dashboard-grid">
+                <div class="widget" style="border-color: #28a745;">
+                    <h3>Зареєстровано Студентів</h3>
+                    <div class="metric" style="color: #28a745;">1250</div>
+                </div>
+
+                <div class="widget" style="border-color: #ffc107;">
+                    <h3>Активних Курсів</h3>
+                    <div class="metric" style="color: #ffc107;">18</div>
+                </div>
+
+                <div class="widget" style="border-color: #dc3545;">
+                    <h3>На Перевірці</h3>
+                    <div class="metric" style="color: #dc3545;">45</div>
+                </div>
+
+                <div class="widget">
+                    <h3>Останні Події</h3>
+                    <ul>
+                        <li><small>15:30:</small> Курс "Веб-дизайн" оновлено.</li>
+                        <li><small>14:00:</small> Новий студент "Іваненко А." зареєструвався.</li>
+                        <li><small>12:15:</small> Надійшли оцінки з тесту "Математика 101".</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px; color: #333;">Швидкі Завдання</h3>
+            <div class="widget" style="border-left: 5px solid #6f42c1; margin-top: 15px;">
+                <p>Необхідно перевірити **45 робіт** від студентів.</p>
+                <button style="padding: 10px 15px; background-color: #6f42c1; color: white; border: none; border-radius: 5px; cursor: pointer;">Перейти до перевірки</button>
+            </div>
+            {% endblock %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Назва вкладки в браузері</title>
+</head>
+<body>
+    <h1>Освітня CRM-система</h1>
+</body>
+</html>
