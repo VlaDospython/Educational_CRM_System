@@ -1,5 +1,5 @@
 from flask import Flask, request, jsonify, render_template
-from models import db, User
+from models import db, User, Students, Teachers, Lessons, Disciplines
 import user_service
 
 app = Flask(__name__)
@@ -38,6 +38,36 @@ def get_users():
 
     output += '</table>'
     return output
+
+@app.route("/view_all", methods=["GET"])
+def get_view_all():
+    # students = Students.query.all()
+    teachers = Teachers.query.all()
+    lessons = Lessons.query.all()
+    disciplines = Disciplines.query.all()
+
+    output = """
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        td {
+            border: 1px solid #000000;
+            padding: 10px;
+        }
+    </style>
+    <h1> Users: </h1>
+    <table>
+    """
+    # for student in students:
+    #     id = user.id
+    #     username = user.username
+    #     email = user.email
+    #
+    #     output += f"<tr><td>{id}</td><td>{username}</td><td>{email}</td></tr>"
+    #
+    # output += '</table>'
+    return jsonify(teachers.to_dict()), 201
 
 
 @app.route("/users", methods=["POST"])
