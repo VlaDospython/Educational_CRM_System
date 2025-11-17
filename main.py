@@ -67,6 +67,10 @@ def get_view_all():
     #     output += f"<tr><td>{id}</td><td>{username}</td><td>{email}</td></tr>"
     #
     # output += '</table>'
+
+    if len(teachers) == 0:
+        return 'empty'
+
     return jsonify(teachers.to_dict()), 201
 
 

@@ -13,14 +13,6 @@ def create_one_user():
     return User(username, email)
 
 
-# def generate_user():
-#     username = fake.user_name()
-#     email = fake.email()
-#     return User(username, email)
-
-#     return f"User(username='{self.username}', email='{self.email}')"
-# def __repr__(self):
-
 def has_users():
     if User.query.first():
         return True
