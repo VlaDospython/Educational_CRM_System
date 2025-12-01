@@ -2,6 +2,7 @@ from models import User, db
 from faker import Faker
 from .abstract_service import Service
 
+
 class UserService(Service):
     def __init__(self):
         super().__init__(User)

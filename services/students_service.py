@@ -1,19 +1,19 @@
-from models import Students, db
+from models import Student, db
 from faker import Faker
 from .abstract_service import Service
 
 
 class StudentService(Service):
     def __init__(self):
-        super().__init__(Students)
+        super().__init__(Student)
 
-    def create_one_student(self):
+    def create_one(self):
         fake = Faker()
-        fullname = fake.full_name()
+        fullname = fake.name()
         email = fake.email()
         group_id = 1
 
-        db.session.add(Students(fullname, email, group_id))
+        db.session.add(Student(fullname, email, group_id))
         db.session.commit()
 
-        return Students(fullname, email, group_id)
+        return Student(fullname, email, group_id)

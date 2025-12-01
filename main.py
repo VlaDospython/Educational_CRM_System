@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify, render_template
-from models import db, User, Teachers, Lessons, Disciplines
-from services import UserService
+from models import db, User, Student, Teacher, Lesson, Discipline
+from services import UserService, StudentService, TeacherService, LessonsService, DisciplineService
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = 'sqlite:///test.db'
@@ -42,10 +42,11 @@ def get_users():
 
 @app.route("/view_all", methods=["GET"])
 def get_view_all():
-    # students = Students.query.all()
-    teachers = Teachers.query.all()
-    lessons = Lessons.query.all()
-    disciplines = Disciplines.query.all()
+    users = User.query.all()
+    students = Student.query.all()
+    teachers = Teacher.query.all()
+    lessons = Lesson.query.all()
+    disciplines = Discipline.query.all()
 
     output = """
     <style>
@@ -60,7 +61,7 @@ def get_view_all():
     <h1> Users: </h1>
     <table>
     """
-    # for student in students:
+    # for user in students:
     #     id = user.id
     #     username = user.username
     #     email = user.email
@@ -68,11 +69,22 @@ def get_view_all():
     #     output += f"<tr><td>{id}</td><td>{username}</td><td>{email}</td></tr>"
     #
     # output += '</table>'
+    output += '</table>'
+    output += """
+    <h1> Students: </h1>
+    """
+    for student in students:
+        id = student.id
+        fullname = student.fullname
+        group_id = student.group_id
 
-    if len(teachers) == 0:
-        return 'empty'
+        output += f"<tr><td>{id}</td><td>{fullname}</td><td>{group_id}</td></tr>"
+    output += '</table>'
 
-    return jsonify(teachers.to_dict()), 201
+    # if len(teachers) == 0:
+    #     return 'empty'
+
+    return output
 
 
 @app.route("/users", methods=["POST"])
@@ -91,9 +103,13 @@ if __name__ == '__main__':
     with app.app_context():
         db.create_all()
         user_service = UserService()
+        student_service = StudentService()
 
         if not user_service.has_entities():
             user_service.create_one()
         # Create other entities
+        if not student_service.has_entities():
+            student_service.create_one()
+
 
     app.run(port=80)

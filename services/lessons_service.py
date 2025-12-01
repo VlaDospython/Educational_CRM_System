@@ -1,4 +1,4 @@
-from models import Lessons, db
+from models import Lesson, db
 from faker import Faker
 from .abstract_service import Service
 import random
@@ -6,7 +6,7 @@ import random
 
 class LessonsService(Service):
     def __init__(self):
-        super().__init__(Lessons)
+        super().__init__(Lesson)
 
     def create_one_lesson(self):
         fake = Faker()
@@ -15,7 +15,7 @@ class LessonsService(Service):
         teacher_id = 1
         discipline_id = 1
 
-        db.session.add(Lessons(date, room, teacher_id, discipline_id))
+        db.session.add(Lesson(date, room, teacher_id, discipline_id))
         db.session.commit()
 
-        return Lessons(date, room, teacher_id, discipline_id)
+        return Lesson(date, room, teacher_id, discipline_id)

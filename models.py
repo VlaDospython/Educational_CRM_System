@@ -18,7 +18,7 @@ class User(db.Model):
         return {"id": self.id, "username": self.username, "email": self.email}
 
 
-class Students(db.Model):
+class Student(db.Model):
     __tablename__ = 'students'
 
     id = db.Column(db.Integer, primary_key=True)
@@ -35,7 +35,7 @@ class Students(db.Model):
         return {"id": self.id, "fullname": self.fullname, "group_id": self.group_id, "email": self.email}
 
 
-class Teachers(db.Model):
+class Teacher(db.Model):
     __tablename__ = 'teachers'
 
     id = db.Column(db.Integer, primary_key=True)
@@ -55,7 +55,7 @@ class Teachers(db.Model):
                 "discipline_id": self.discipline_id}
 
 
-class Lessons(db.Model):
+class Lesson(db.Model):
     __tablename__ = 'lessons'
 
     id = db.Column(db.Integer, primary_key=True)
@@ -75,7 +75,7 @@ class Lessons(db.Model):
                 "discipline_id": self.discipline_id}
 
 
-class Disciplines(db.Model):
+class Discipline(db.Model):
     __tablename__ = 'disciplines'
 
     id = db.Column(db.Integer, primary_key=True)

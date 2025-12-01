@@ -1,11 +1,11 @@
-from models import Teachers, db
+from models import Teacher, db
 from faker import Faker
 from .abstract_service import Service
 
 
 class TeacherService(Service):
     def __init__(self):
-        super().__init__(Teachers)
+        super().__init__(Teacher)
 
     def create_one_teacher(self):
         fake = Faker()
@@ -14,7 +14,7 @@ class TeacherService(Service):
         phone = fake.phone_number()
         discipline_id = 1
 
-        db.session.add(Teachers(fullname, email, phone, discipline_id))
+        db.session.add(Teacher(fullname, email, phone, discipline_id))
         db.session.commit()
 
-        return Teachers(fullname, email, phone, discipline_id)
+        return Teacher(fullname, email, phone, discipline_id)
