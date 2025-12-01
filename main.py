@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify, render_template
-from models import db, User, Students, Teachers, Lessons, Disciplines
-import user_service
+from models import db, User, Teachers, Lessons, Disciplines
+from services import UserService
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = 'sqlite:///test.db'
@@ -32,12 +32,13 @@ def get_users():
     for user in users:
         id = user.id
         username = user.username
-        email = user.email 
+        email = user.email
 
         output += f"<tr><td>{id}</td><td>{username}</td><td>{email}</td></tr>"
 
     output += '</table>'
     return output
+
 
 @app.route("/view_all", methods=["GET"])
 def get_view_all():
@@ -89,7 +90,10 @@ def add_user():
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
-        if not user_service.has_users():
-            user_service.create_one_user()
+        user_service = UserService()
+
+        if not user_service.has_entities():
+            user_service.create_one()
+        # Create other entities
 
     app.run(port=80)
