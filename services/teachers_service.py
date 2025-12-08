@@ -7,9 +7,9 @@ class TeacherService(Service):
     def __init__(self):
         super().__init__(Teacher)
 
-    def create_one_teacher(self):
+    def create_one(self):
         fake = Faker()
-        fullname = fake.full_name()
+        fullname = fake.name()
         email = fake.email()
         phone = fake.phone_number()
         discipline_id = 1
