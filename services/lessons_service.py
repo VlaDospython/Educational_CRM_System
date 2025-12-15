@@ -24,3 +24,6 @@ class LessonsService(Service):
         db.session.commit()
 
         return Lesson(date_obj, room, teacher_id, discipline_id)
+
+    def get_all(self):
+        return Lesson.query.all()

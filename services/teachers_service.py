@@ -18,3 +18,6 @@ class TeacherService(Service):
         db.session.commit()
 
         return Teacher(fullname, email, phone, discipline_id)
+
+    def get_all(self):
+        return Teacher.query.all()

@@ -17,4 +17,7 @@ class UserService(Service):
 
         return User(username, email)
 
+    def get_all(self):
+        return User.query.all()
+
 

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<form action="/api/students" method="POST">
+    <label for="fullname">Full name:</label><br>
+    <input type="text" id="fullname" name="fullname"><br>
+    <label for="email">Email:</label><br>
+    <input type="text" id="email" name="email"><br><br>
+    <input type="submit" value="Submit">
+</form>
+{% endblock %}

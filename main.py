@@ -14,30 +14,14 @@ def get_main_page():
 
 @app.route("/users", methods=["GET"])
 def get_users():
-    users = User.query.all()
+    users = UserService().get_all()
+    return render_template("user_page.html", users=users)
 
-    output = """
-    <style>
-        table {
-            border-collapse: collapse;
-        }
-        td {
-            border: 1px solid #000000;
-            padding: 10px;
-        }
-    </style>
-    <h1> Users: </h1>
-    <table>
-    """
-    for user in users:
-        id = user.id
-        username = user.username
-        email = user.email
 
-        output += f"<tr><td>{id}</td><td>{username}</td><td>{email}</td></tr>"
-
-    output += '</table>'
-    return output
+@app.route("/students", methods=["GET"])
+def get_users():
+    studs = StudentService().get_all()
+    return render_template("students.html", studs=studs)
 
 
 @app.route("/view_all", methods=["GET"])
@@ -120,7 +104,7 @@ def get_view_all():
     return output
 
 
-@app.route("/users", methods=["POST"])
+@app.route("api/users", methods=["POST"])
 def add_user():
     data = request.get_json()
     if not data or "username" not in data or "email" not in data:

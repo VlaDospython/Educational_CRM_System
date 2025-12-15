@@ -17,3 +17,6 @@ class StudentService(Service):
         db.session.commit()
 
         return Student(fullname, email, group_id)
+
+    def get_all(self):
+        return Student.query.all()

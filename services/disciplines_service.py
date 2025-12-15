@@ -40,3 +40,6 @@ class DisciplineService(Service):
         db.session.commit()
 
         return Discipline(name, description, credits)
+
+    def get_all(self):
+        return Discipline.query.all()
