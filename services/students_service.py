@@ -18,5 +18,15 @@ class StudentService(Service):
 
         return Student(fullname, email, group_id)
 
+    def create(self, fullname, email, group_id):
+        fullname = fullname
+        email = email
+        group_id = group_id
+
+        db.session.add(Student(fullname, email, group_id))
+        db.session.commit()
+
+        return Student(fullname, email, group_id)
+
     def get_all(self):
         return Student.query.all()

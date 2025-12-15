@@ -19,9 +19,30 @@ def get_users():
 
 
 @app.route("/students", methods=["GET"])
-def get_users():
+def get_students():
     studs = StudentService().get_all()
     return render_template("students.html", studs=studs)
+
+# TODO: зробити перевірку на null(none) для усіх полів, бо з'являються записи пустишки
+# TODO: на інтерфейсі треба поле, щоб можна було передавати group_id (int)
+@app.route("/api/students", methods=["POST"])
+def add_student():
+    data = request.get_json()
+    if (not data
+            or "fullname" not in data
+            # or "group_id" not in data
+            or "email" not in data):
+        return jsonify({"error": "not enough information"}), 400
+
+    service = StudentService()
+
+    new_student = service.create(
+        data['fullname'],
+        data['email'],
+        1,
+    )
+
+    return jsonify(new_student.to_dict()), 201
 
 
 @app.route("/view_all", methods=["GET"])
@@ -104,7 +125,7 @@ def get_view_all():
     return output
 
 
-@app.route("api/users", methods=["POST"])
+@app.route("/api/users", methods=["POST"])
 def add_user():
     data = request.get_json()
     if not data or "username" not in data or "email" not in data:

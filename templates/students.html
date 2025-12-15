@@ -1,10 +1,61 @@
 {% extends "base.html" %}
 {% block content %}
-<form action="/api/students" method="POST">
+<form id="studentForm">
     <label for="fullname">Full name:</label><br>
     <input type="text" id="fullname" name="fullname"><br>
     <label for="email">Email:</label><br>
     <input type="text" id="email" name="email"><br><br>
     <input type="submit" value="Submit">
 </form>
+<div id="message" style="margin-top: 15px;"></div>
+
+<script>
+    // 1. Отримуємо посилання на форму та місце для повідомлень
+    const form = document.getElementById('studentForm');
+    const messageDiv = document.getElementById('message');
+
+    // 2. Додаємо слухача події на відправку форми
+    form.addEventListener('submit', function(event) {
+        // Запобігаємо стандартній поведінці відправки форми (перезавантаженню сторінки)
+        event.preventDefault();
+
+        // 3. Збираємо дані форми
+        const formData = new FormData(form);
+        const data = {
+            fullname: formData.get('fullname'),
+            email: formData.get('email')
+        };
+
+        // 4. Відправляємо дані на бекенд за допомогою fetch API
+        fetch('/api/students', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json' // Важливо: вказуємо, що відправляємо JSON
+            },
+            body: JSON.stringify(data) // Конвертуємо JS об'єкт у рядок JSON
+        })
+        .then(response => {
+            // Перевіряємо, чи був запит успішним (статус 200-299)
+            if (!response.ok) {
+                // Якщо відповідь не ОК, викидаємо помилку з текстом відповіді
+                return response.json().then(errorData => {
+                    throw new Error(errorData.error || `HTTP error! Status: ${response.status}`);
+                });
+            }
+            return response.json(); // Парсимо JSON відповідь
+        })
+        .then(result => {
+            // 5. Успішна відповідь від сервера
+            messageDiv.innerHTML = `✅ Студента ${result.fullname} (ID: ${result.id}) успішно додано!`;
+            messageDiv.style.color = 'green';
+            form.reset(); // Очищуємо форму
+        })
+        .catch(error => {
+            // 6. Обробка помилок
+            console.error('Помилка при відправці даних:', error);
+            messageDiv.innerHTML = `❌ Помилка: ${error.message}`;
+            messageDiv.style.color = 'red';
+        });
+    });
+</script>
 {% endblock %}
