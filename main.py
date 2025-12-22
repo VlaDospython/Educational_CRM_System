@@ -23,24 +23,38 @@ def get_students():
     studs = StudentService().get_all()
     return render_template("students.html", studs=studs)
 
+
 # TODO: зробити перевірку на null(none) для усіх полів, бо з'являються записи пустишки
 # TODO: на інтерфейсі треба поле, щоб можна було передавати group_id (int)
 @app.route("/api/students", methods=["POST"])
 def add_student():
     data = request.get_json()
-    if (not data
-            or "fullname" not in data
-            # or "group_id" not in data
-            or "email" not in data):
+    if not data:
         return jsonify({"error": "not enough information"}), 400
 
-    service = StudentService()
+    fullname = data.get("fullname")
+    email = data.get("email")
+    group_id = data.get("group_id", 1)
 
+    if (not isinstance(fullname, str) or not fullname.strip()
+            or not isinstance(email, str) or not email.strip()
+            or not isinstance(group_id, int)
+    ):
+        return jsonify({"error": "invalid student data"}), 400
+
+    service = StudentService()
     new_student = service.create(
-        data['fullname'],
-        data['email'],
-        1,
+        fullname.strip(),
+        email.strip(),
+        group_id
     )
+
+    # service = StudentService()
+    # new_student = service.create(
+    #     data['fullname'],
+    #     data['email'],
+    #     1,
+    # )
 
     return jsonify(new_student.to_dict()), 201
 
