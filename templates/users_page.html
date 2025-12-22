@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    table {
+        border-collapse: collapse;
+    }
+    td {
+        border: 1px solid #000000;
+        padding: 10px;
+    }
+</style>
+<h1>Users: </h1>
+<table>
+    {% for user in users %}
+    <tr>
+        <td>{user.id}</td>
+        <td>{user.username}</td>
+        <td>{user.email}</td>
+    </tr>
+</table>
+    {% endblock %}
